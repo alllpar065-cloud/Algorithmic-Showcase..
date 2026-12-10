@@ -1,0 +1,1547 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Брендбук — Алгоритмічний вернісаж</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Montserrat:wght@600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --primary: #1B3B6F;
+      --accent-1: #2A7B6F;
+      --accent-2: #C95B38;
+      --bg-primary: #FFFFFF;
+      --bg-secondary: #F4F7F9;
+      --text: #18202C;
+      --border: #CFD8E3;
+      --semantic-success: #1E6F50;
+      --semantic-error: #A62639;
+      --semantic-tip: #8A5A00;
+
+      --font-heading: 'Montserrat', sans-serif;
+      --font-body: 'IBM Plex Sans', sans-serif;
+
+      --page-w: 297mm;
+      --page-h: 210mm;
+      --margin-x: 16mm;
+      --margin-top: 15mm;
+      --margin-bottom: 15mm;
+      --grid-unit: 4mm;
+      --radius-card: 12px;
+      --radius-badge: 8px;
+      --radius-table: 4px;
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-print-color-adjust: exact !important;
+      print-color-adjust: exact !important;
+      color-adjust: exact !important;
+    }
+
+    @page {
+      size: A4 landscape;
+      margin: 0;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      background: #E4EAF0;
+      font-family: var(--font-body);
+      color: var(--text);
+      font-size: 10.5pt;
+      line-height: 1.42;
+    }
+
+    @media screen {
+      .workbook {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 12mm;
+        padding: 12mm 0;
+      }
+      .page {
+        box-shadow: 0 14px 36px rgba(24, 32, 44, 0.14);
+      }
+    }
+
+    @media print {
+      html, body {
+        background: #FFFFFF;
+        width: var(--page-w);
+      }
+      .workbook {
+        display: block;
+        gap: 0;
+        padding: 0;
+      }
+      .page {
+        margin: 0;
+        box-shadow: none;
+        page-break-after: always;
+        break-after: page;
+      }
+      .page:last-child {
+        page-break-after: auto;
+        break-after: auto;
+      }
+    }
+
+    .page {
+      position: relative;
+      width: var(--page-w);
+      height: var(--page-h);
+      background: var(--bg-primary);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      padding: var(--margin-top) var(--margin-x) var(--margin-bottom);
+    }
+
+    .page::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background-image: radial-gradient(rgba(27, 59, 111, 0.08) 1px, transparent 1px);
+      background-size: 6mm 6mm;
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    .page > * {
+      position: relative;
+      z-index: 1;
+    }
+
+    /* Header & Footer */
+    .page-header {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 2.5mm;
+      margin-bottom: 4.5mm;
+      font-size: 8.5pt;
+      color: #4A5568;
+    }
+
+    .page-header .sec-tag {
+      font-family: var(--font-heading);
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--accent-1);
+      font-size: 7.5pt;
+    }
+
+    .page-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-top: 1px solid var(--border);
+      padding-top: 2.5mm;
+      margin-top: 4mm;
+      font-size: 8.5pt;
+      color: #4A5568;
+    }
+
+    .footer-brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 2.5mm;
+      font-weight: 600;
+      color: var(--primary);
+    }
+
+    .footer-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 2px;
+      background: var(--accent-2);
+      display: inline-block;
+    }
+
+    .page-num {
+      font-family: var(--font-heading);
+      font-weight: 700;
+      color: var(--primary);
+      letter-spacing: 0.04em;
+    }
+
+    /* Section Title Block */
+    .sec-head {
+      display: flex;
+      align-items: flex-end;
+      gap: 5mm;
+      margin-bottom: 4.5mm;
+    }
+
+    .sec-num {
+      font-family: var(--font-heading);
+      font-weight: 800;
+      font-size: 26pt;
+      line-height: 0.95;
+      color: var(--primary);
+      letter-spacing: -0.02em;
+    }
+
+    .sec-titles {
+      flex: 1;
+    }
+
+    .sec-kicker {
+      font-size: 7.5pt;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--accent-1);
+      margin-bottom: 0.5mm;
+    }
+
+    h1, h2, h3 {
+      font-family: var(--font-heading);
+      margin: 0;
+      color: var(--text);
+    }
+
+    h2.sec-title {
+      font-size: 16pt;
+      font-weight: 700;
+      line-height: 1.15;
+    }
+
+    .sec-sub {
+      font-size: 9pt;
+      color: #4A5568;
+      margin-top: 1mm;
+    }
+
+    .content {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-start;
+      gap: 3.5mm;
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 4.5mm;
+    }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 4mm;
+    }
+
+    .grid-4 {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 3.5mm;
+    }
+
+    .card {
+      background: var(--bg-primary);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-card);
+      padding: 3.5mm 4mm;
+    }
+
+    .card-soft {
+      background: var(--bg-secondary);
+      border: 1px solid #DCE5EE;
+      border-radius: var(--radius-card);
+      padding: 3.5mm 4mm;
+    }
+
+    .card-accent-left {
+      background: var(--bg-secondary);
+      border: 1px solid #DCE5EE;
+      border-left: 4px solid var(--accent-1);
+      border-radius: var(--radius-card);
+      padding: 3.5mm 4mm;
+    }
+
+    .card-primary-left {
+      background: var(--bg-secondary);
+      border: 1px solid #DCE5EE;
+      border-left: 4px solid var(--primary);
+      border-radius: var(--radius-card);
+      padding: 3.5mm 4mm;
+    }
+
+    .badge {
+      display: inline-block;
+      font-family: var(--font-heading);
+      font-size: 7.5pt;
+      font-weight: 700;
+      padding: 0.8mm 2.2mm;
+      border-radius: var(--radius-badge);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+
+    /* Step Route Signature Motif */
+    .step-route {
+      display: flex;
+      align-items: stretch;
+      gap: 3.5mm;
+    }
+
+    .step-node {
+      flex: 1;
+      background: var(--bg-primary);
+      border: 1.5px solid var(--primary);
+      border-radius: var(--radius-card);
+      padding: 3mm 3.5mm;
+      position: relative;
+    }
+
+    .step-top {
+      display: flex;
+      align-items: center;
+      gap: 2.5mm;
+      margin-bottom: 1.5mm;
+    }
+
+    .step-box {
+      width: 24px;
+      height: 24px;
+      border-radius: var(--radius-badge);
+      background: var(--primary);
+      color: #FFFFFF;
+      font-family: var(--font-heading);
+      font-weight: 700;
+      font-size: 9pt;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .step-box.alt {
+      background: var(--accent-1);
+    }
+
+    .step-box.warm {
+      background: var(--accent-2);
+    }
+
+    .step-name {
+      font-family: var(--font-heading);
+      font-weight: 700;
+      font-size: 9.5pt;
+      color: var(--text);
+    }
+
+    .step-quip {
+      font-size: 8.5pt;
+      color: #4A5568;
+      font-style: italic;
+    }
+
+    .step-arrow {
+      display: flex;
+      align-items: center;
+      color: var(--accent-1);
+      font-family: var(--font-heading);
+      font-weight: 700;
+      font-size: 13pt;
+    }
+
+    /* Cover Page */
+    .cover-page {
+      background: linear-gradient(135deg, #FFFFFF 0%, #F4F7F9 62%, #E8EFF6 100%);
+    }
+
+    .cover-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 8.5pt;
+      color: var(--primary);
+      font-weight: 600;
+    }
+
+    .cover-main {
+      display: grid;
+      grid-template-columns: 1.25fr 0.95fr;
+      gap: 8mm;
+      align-items: center;
+      my: auto;
+    }
+
+    .cover-kicker {
+      display: inline-block;
+      background: var(--primary);
+      color: #FFFFFF;
+      font-family: var(--font-heading);
+      font-size: 8pt;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      padding: 1.5mm 3.5mm;
+      border-radius: var(--radius-badge);
+      margin-bottom: 3.5mm;
+    }
+
+    .cover-title {
+      font-size: 32pt;
+      font-weight: 800;
+      line-height: 1.05;
+      color: var(--primary);
+      letter-spacing: -0.02em;
+      margin-bottom: 3mm;
+    }
+
+    .cover-slogan {
+      font-size: 13.5pt;
+      font-weight: 600;
+      color: var(--accent-2);
+      margin-bottom: 4mm;
+    }
+
+    .cover-desc {
+      font-size: 10pt;
+      color: var(--text);
+      max-width: 145mm;
+      margin-bottom: 5mm;
+    }
+
+    .cover-meta {
+      display: flex;
+      gap: 6mm;
+      font-size: 8.5pt;
+      color: #4A5568;
+      border-top: 1px solid var(--border);
+      padding-top: 3mm;
+    }
+
+    .cover-meta strong {
+      color: var(--text);
+    }
+
+    /* TOC */
+    .toc-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 3mm;
+    }
+
+    .toc-item {
+      background: var(--bg-secondary);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-badge);
+      padding: 2.5mm 3mm;
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 2mm;
+      font-size: 8.5pt;
+    }
+
+    .toc-num {
+      font-family: var(--font-heading);
+      font-weight: 700;
+      color: var(--primary);
+      font-size: 9pt;
+    }
+
+    .toc-label {
+      flex: 1;
+      font-weight: 500;
+      color: var(--text);
+    }
+
+    .toc-pg {
+      font-family: var(--font-heading);
+      font-weight: 700;
+      color: var(--accent-1);
+      font-size: 8pt;
+    }
+
+    /* Swatches */
+    .swatch-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 3mm;
+    }
+
+    .swatch {
+      border: 1px solid var(--border);
+      border-radius: var(--radius-card);
+      overflow: hidden;
+      background: var(--bg-primary);
+    }
+
+    .swatch-chip {
+      height: 13mm;
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      padding: 1.5mm 3mm;
+      font-family: var(--font-heading);
+      font-size: 8pt;
+      font-weight: 700;
+    }
+
+    .swatch-body {
+      padding: 2.2mm 3mm;
+      font-size: 8pt;
+      line-height: 1.32;
+    }
+
+    .swatch-role {
+      font-weight: 700;
+      color: var(--primary);
+      font-size: 8.5pt;
+    }
+
+    .swatch-avoid {
+      color: var(--semantic-error);
+      font-size: 7.5pt;
+      margin-top: 0.8mm;
+    }
+
+    /* Tables */
+    table.ds-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 8.2pt;
+      background: var(--bg-primary);
+      border-radius: var(--radius-table);
+      overflow: hidden;
+    }
+
+    table.ds-table th {
+      background: var(--primary);
+      color: #FFFFFF;
+      font-family: var(--font-body);
+      font-weight: 600;
+      text-align: left;
+      padding: 2mm 2.5mm;
+    }
+
+    table.ds-table td {
+      padding: 1.8mm 2.5mm;
+      border-bottom: 1px solid #DCE3EC;
+      vertical-align: top;
+    }
+
+    table.ds-table tr:nth-child(even) td {
+      background: var(--bg-secondary);
+    }
+
+    /* Mockups */
+    .mockup-16-9 {
+      aspect-ratio: 16 / 9;
+      background: #FFFFFF;
+      border: 1.5px solid var(--primary);
+      border-radius: var(--radius-card);
+      padding: 4mm;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      font-size: 7.5pt;
+    }
+
+    .mockup-a4 {
+      background: #FFFFFF;
+      border: 1.5px solid var(--primary);
+      border-radius: var(--radius-card);
+      padding: 4mm;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      font-size: 7.5pt;
+      min-height: 92mm;
+    }
+
+    .mockup-post {
+      width: 68mm;
+      height: 85mm;
+      margin: 0 auto;
+      background: var(--bg-secondary);
+      border: 1.5px solid var(--accent-1);
+      border-radius: var(--radius-card);
+      padding: 4mm;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      font-size: 7.5pt;
+    }
+
+    /* B&W Mode */
+    .bw-box {
+      filter: grayscale(100%);
+    }
+
+    .do-box {
+      border: 1.5px solid var(--semantic-success);
+      background: #EBF6F1;
+      border-radius: var(--radius-card);
+      padding: 3mm 3.5mm;
+    }
+
+    .dont-box {
+      border: 1.5px solid var(--semantic-error);
+      background: #FCECEF;
+      border-radius: var(--radius-card);
+      padding: 3mm 3.5mm;
+    }
+
+    ul.compact {
+      margin: 1mm 0 0;
+      padding-left: 4mm;
+      font-size: 8.5pt;
+    }
+
+    ul.compact li {
+      margin-bottom: 1mm;
+    }
+
+    .mono-code {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 7.8pt;
+      background: #E9EEF4;
+      padding: 0.3mm 1.5mm;
+      border-radius: 3px;
+    }
+  </style>
+</head>
+<body>
+  <div class="workbook">
+
+    <!-- PAGE 1: COVER -->
+    <section class="page cover-page">
+      <div class="cover-top">
+        <span>ДИЗАЙН-СИСТЕМА · ВЕРСІЯ ALPHA</span>
+        <span>ФОРМАТ: A4 ГОРИЗОНТАЛЬНО</span>
+      </div>
+
+      <div class="cover-main">
+        <div>
+          <span class="cover-kicker">Брендбук освітнього проєкту</span>
+          <h1 class="cover-title">Алгоритмічний<br/>вернісаж</h1>
+          <div class="cover-slogan">«Складне просто. З іскрою й розумом.»</div>
+          <p class="cover-desc">
+            Візуальна мова та система навчальних компонентів для уроків інформатики, технологій, математики, мистецтва, біології та природознавства. Поєднує чіткий алгоритм, «повітря» в макеті, домашні досліди й живу іронію.
+          </p>
+          <div class="cover-meta">
+            <div><strong>Авторка:</strong> Алла Парфірян</div>
+            <div><strong>Канал:</strong> Імпульс цифрових ідей</div>
+            <div><strong>Аудиторія:</strong> 7–11 класи, батьки, колеги</div>
+          </div>
+        </div>
+
+        <div class="card" style="background: rgba(255,255,255,0.92); border-color: var(--primary);">
+          <div style="font-size: 7.5pt; font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em; color: var(--accent-1); margin-bottom: 2mm;">
+            Фірмовий графічний прийом
+          </div>
+          <div style="font-family: var(--font-heading); font-weight: 700; font-size: 10.5pt; margin-bottom: 3mm; color: var(--primary);">
+            Маршрут кроків із живим коментарем
+          </div>
+          <div style="display: flex; flex-direction: column; gap: 2.5mm;">
+            <div style="display: flex; align-items: center; gap: 2.5mm; background: var(--bg-secondary); padding: 2mm 2.5mm; border-radius: var(--radius-badge);">
+              <span class="step-box">01</span>
+              <div>
+                <div style="font-weight: 700; font-size: 8.5pt;">Ставимо гіпотезу</div>
+                <div style="font-size: 7.8pt; color: #4A5568; font-style: italic;">«Спойлер: здогадка може виявитися кумедною»</div>
+              </div>
+            </div>
+            <div style="display: flex; align-items: center; gap: 2.5mm; background: var(--bg-secondary); padding: 2mm 2.5mm; border-radius: var(--radius-badge);">
+              <span class="step-box alt">02</span>
+              <div>
+                <div style="font-weight: 700; font-size: 8.5pt;">Перевіряємо алгоритмом і дослідom</div>
+                <div style="font-size: 7.8pt; color: #4A5568; font-style: italic;">«Без магії — лише кроки й трохи практики»</div>
+              </div>
+            </div>
+            <div style="display: flex; align-items: center; gap: 2.5mm; background: var(--bg-secondary); padding: 2mm 2.5mm; border-radius: var(--radius-badge);">
+              <span class="step-box warm">03</span>
+              <div>
+                <div style="font-weight: 700; font-size: 8.5pt;">Фіксуємо суть</div>
+                <div style="font-size: 7.8pt; color: #4A5568; font-style: italic;">«Тепер можна пояснити навіть коту»</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <footer class="page-footer">
+        <div class="footer-brand"><span class="footer-dot"></span> Алгоритмічний вернісаж</div>
+        <div>Алла Парфірян · Імпульс цифрових ідей</div>
+        <div class="page-num">01 / 12</div>
+      </footer>
+    </section>
+
+    <!-- PAGE 2: 02 ЗМІСТ + 03 МІСІЯ, ОБІЦЯНКА, КЛЮЧОВІ СЛОВА -->
+    <section class="page">
+      <header class="page-header">
+        <span class="sec-tag">02–03 · Навігація та фундамент</span>
+        <span>Алла Парфірян · Алгоритмічний вернісаж</span>
+      </header>
+
+      <div class="content">
+        <div class="sec-head" style="margin-bottom: 2.5mm;">
+          <div class="sec-num">02</div>
+          <div class="sec-titles">
+            <div class="sec-kicker">Зміст брендбуку</div>
+            <h2 class="sec-title">Карта документів та розділів (сторінки 01–12)</h2>
+          </div>
+        </div>
+
+        <div class="toc-grid">
+          <div class="toc-item"><span class="toc-num">01</span><span class="toc-label">Обкладинка</span><span class="toc-pg">с. 01</span></div>
+          <div class="toc-item"><span class="toc-num">02</span><span class="toc-label">Зміст</span><span class="toc-pg">с. 02</span></div>
+          <div class="toc-item"><span class="toc-num">03</span><span class="toc-label">Місія й слова</span><span class="toc-pg">с. 02</span></div>
+          <div class="toc-item"><span class="toc-num">04</span><span class="toc-label">Характер і тон</span><span class="toc-pg">с. 03</span></div>
+          <div class="toc-item"><span class="toc-num">05</span><span class="toc-label">Підпис автора</span><span class="toc-pg">с. 04</span></div>
+          <div class="toc-item"><span class="toc-num">06</span><span class="toc-label">Палітра кольорів</span><span class="toc-pg">с. 05</span></div>
+          <div class="toc-item"><span class="toc-num">07</span><span class="toc-label">Типографіка</span><span class="toc-pg">с. 06</span></div>
+          <div class="toc-item"><span class="toc-num">08</span><span class="toc-label">Сітка й радіуси</span><span class="toc-pg">с. 07</span></div>
+          <div class="toc-item"><span class="toc-num">09</span><span class="toc-label">Графіка й фото</span><span class="toc-pg">с. 07</span></div>
+          <div class="toc-item"><span class="toc-num">10</span><span class="toc-label">Компоненти</span><span class="toc-pg">с. 08</span></div>
+          <div class="toc-item"><span class="toc-num">11–13</span><span class="toc-label">Макети носіїв</span><span class="toc-pg">с. 09–10</span></div>
+          <div class="toc-item"><span class="toc-num">14–16</span><span class="toc-label">Так/Ні, Ч/Б, Контакти</span><span class="toc-pg">с. 11–12</span></div>
+        </div>
+
+        <div class="sec-head" style="margin-top: 2mm; margin-bottom: 2mm;">
+          <div class="sec-num">03</div>
+          <div class="sec-titles">
+            <div class="sec-kicker">Сенс і вектор</div>
+            <h2 class="sec-title">Місія, обіцянка учням та три ключові слова</h2>
+          </div>
+        </div>
+
+        <div class="grid-2">
+          <div class="card-primary-left">
+            <div style="font-size: 7.5pt; font-weight: 700; text-transform: uppercase; color: var(--primary); margin-bottom: 1mm;">Місія бренду</div>
+            <p style="margin: 0; font-size: 9pt;">
+              Перетворювати складні ідеї з інформатики, технологій, математики, мистецтва, біології та природознавства на зрозумілі й живі відкриття через експерименти, чітку логіку та жвавий гумор.
+            </p>
+          </div>
+          <div class="card-accent-left">
+            <div style="font-size: 7.5pt; font-weight: 700; text-transform: uppercase; color: var(--accent-1); margin-bottom: 1mm;">Обіцянка учням</div>
+            <p style="margin: 0; font-size: 9pt;">
+              Ти розберешся навіть у найзаплутанішій темі без нудьги, зубріння й паніки — бо ми перевіримо її на практиці й трохи посміємося над тим, як круто все влаштовано.
+            </p>
+          </div>
+        </div>
+
+        <div class="grid-3">
+          <div class="card">
+            <span class="badge" style="background: #E6ECF5; color: var(--primary); margin-bottom: 1.5mm;">Слово 01</span>
+            <h3 style="font-size: 10.5pt; margin-bottom: 1mm;">Алгоритмічність</h3>
+            <p style="margin: 0; font-size: 8.3pt; color: #334155;">Кожна тема розкладається на чіткі кроки «що робити спочатку, що потім і чому саме так», щоб думка не губилася.</p>
+          </div>
+          <div class="card">
+            <span class="badge" style="background: #E2F1EE; color: var(--accent-1); margin-bottom: 1.5mm;">Слово 02</span>
+            <h3 style="font-size: 10.5pt; margin-bottom: 1mm;">Експресія</h3>
+            <p style="margin: 0; font-size: 8.3pt; color: #334155;">Живі акценти, виразні заголовки, чесні емоції від маленьких відкриттів і багато повітря навколо головної думки.</p>
+          </div>
+          <div class="card">
+            <span class="badge" style="background: #FBEAE4; color: var(--accent-2); margin-bottom: 1.5mm;">Слово 03</span>
+            <h3 style="font-size: 10.5pt; margin-bottom: 1mm;">Жива іронія</h3>
+            <p style="margin: 0; font-size: 8.3pt; color: #334155;">Самоіронія, дотепні життєві приклади й домашні досліди знімають напругу та допомагають запам'ятати складне через посмішку.</p>
+          </div>
+        </div>
+      </div>
+
+      <footer class="page-footer">
+        <div class="footer-brand"><span class="footer-dot"></span> Алгоритмічний вернісаж</div>
+        <div>Алла Парфірян · Імпульс цифрових ідей</div>
+        <div class="page-num">02 / 12</div>
+      </footer>
+    </section>
+
+    <!-- PAGE 3: 04 ХАРАКТЕР І ТОН ГОЛОСУ -->
+    <section class="page">
+      <header class="page-header">
+        <span class="sec-tag">04 · Характер і тон голосу</span>
+        <span>Алла Парфірян · Алгоритмічний вернісаж</span>
+      </header>
+
+      <div class="content">
+        <div class="sec-head">
+          <div class="sec-num">04</div>
+          <div class="sec-titles">
+            <div class="sec-kicker">Голос і позиція</div>
+            <h2 class="sec-title">Характер матеріалів, тон голосу та приклади «Так / Ні»</h2>
+          </div>
+        </div>
+
+        <div class="grid-2">
+          <div class="do-box">
+            <div style="font-family: var(--font-heading); font-weight: 700; font-size: 9pt; color: var(--semantic-success); margin-bottom: 1.5mm;">
+              МОЇ МАТЕРІАЛИ — ЦЕ:
+            </div>
+            <ul class="compact">
+              <li>Чіткий маршрут від «нічого не зрозуміло» до «о, так ось як воно працює!».</li>
+              <li>Лабораторія з домашніх дослідів, схем і сміливих припущень.</li>
+              <li>Повага до часу й розуму читача, багато повітря і жодного шуму.</li>
+              <li>Живий людський голос із гумором і прихильністю до природи.</li>
+            </ul>
+          </div>
+          <div class="dont-box">
+            <div style="font-family: var(--font-heading); font-weight: 700; font-size: 9pt; color: var(--semantic-error); margin-bottom: 1.5mm;">
+              МОЇ МАТЕРІАЛИ — НЕ:
+            </div>
+            <ul class="compact">
+              <li>Суха стіна тексту або «мертва» презентація з усього підручника.</li>
+              <li>Кислотна візуальна атака, від якої втомлюються очі.</li>
+              <li>Занудні лекції згори вниз у стилі «просто завчи правило».</li>
+              <li>Байдужий безликий шаблон без характеру автора.</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="card-soft">
+          <div style="font-family: var(--font-heading); font-weight: 700; font-size: 9pt; color: var(--primary); margin-bottom: 1.5mm;">
+            Параметри тону голосу
+          </div>
+          <div class="grid-4" style="font-size: 8.2pt;">
+            <div><strong>Звертання:</strong> живе «ти»/«ви» для учнів; поважне «ви» для батьків і колег.</div>
+            <div><strong>Довжина речень:</strong> короткі й середні — з ритмом і паузами.</div>
+            <div><strong>Гумор:</strong> теплий, іронічний, спостережливий — без сарказму.</div>
+            <div><strong>Емодзі:</strong> точкові акценти (1–3 на блок), без «гірлянд».</div>
+          </div>
+        </div>
+
+        <div class="grid-2">
+          <div class="card">
+            <div style="font-family: var(--font-heading); font-weight: 700; font-size: 8.5pt; color: var(--semantic-success); margin-bottom: 1.5mm;">
+              ФРАЗИ «ТАК» (ЖИВИЙ ГОЛОС)
+            </div>
+            <ol style="margin: 0; padding-left: 4.5mm; font-size: 8pt;">
+              <li>Спойлер: цей алгоритм рятує нерви ще до контрольної.</li>
+              <li>Погляньмо на графік так, ніби це карта скарбів, а не вирок.</li>
+              <li>Зробили дослід на кухні — і раптом біологія стала схожою на детектив.</li>
+              <li>Не вийшло з першого разу? Вітаю, ти щойно провів інженерний тест!</li>
+              <li>Менше хаосу, більше сенсу і трохи здорового глузду.</li>
+            </ol>
+          </div>
+          <div class="card">
+            <div style="font-family: var(--font-heading); font-weight: 700; font-size: 8.5pt; color: var(--semantic-error); margin-bottom: 1.5mm;">
+              ФРАЗИ «НЕ ТАК» (КАНЦЕЛЯРИТ / СУХІСТЬ)
+            </div>
+            <ol style="margin: 0; padding-left: 4.5mm; font-size: 8pt;">
+              <li>У межах даного параграфу учням необхідно засвоїти ключові положення.</li>
+              <li>Зазначений алгоритм є базовим інструментом реалізації завдань.</li>
+              <li>Необхідно звернути увагу на важливість системного підходу.</li>
+              <li>Виконання даної вправи сприяє формуванню компетентностей.</li>
+              <li>Як ми бачимо на наведеному прикладі, процес відбувається за інструкцією.</li>
+            </ol>
+          </div>
+        </div>
+      </div>
+
+      <footer class="page-footer">
+        <div class="footer-brand"><span class="footer-dot"></span> Алгоритмічний вернісаж</div>
+        <div>Алла Парфірян · Імпульс цифрових ідей</div>
+        <div class="page-num">03 / 12</div>
+      </footer>
+    </section>
+
+    <!-- PAGE 4: 05 ЗНАК АБО ПІДПИС АВТОРА -->
+    <section class="page">
+      <header class="page-header">
+        <span class="sec-tag">05 · Підпис автора та ідентифікація</span>
+        <span>Алла Парфірян · Алгоритмічний вернісаж</span>
+      </header>
+
+      <div class="content">
+        <div class="sec-head">
+          <div class="sec-num">05</div>
+          <div class="sec-titles">
+            <div class="sec-kicker">Авторський маркер</div>
+            <h2 class="sec-title">Підпис автора: варіанти, охоронне поле та мінімальний розмір</h2>
+          </div>
+        </div>
+
+        <div class="grid-3">
+          <div class="card" style="display: flex; flex-direction: column; justify-content: space-between;">
+            <span class="badge" style="background: #E6ECF5; color: var(--primary); align-self: flex-start;">Варіант 1 · Основний</span>
+            <div style="padding: 4mm 0; border-top: 2px solid var(--primary); margin-top: 3mm;">
+              <div style="font-family: var(--font-heading); font-weight: 700; font-size: 10pt; color: var(--text);">Алла Парфірян</div>
+              <div style="font-size: 8pt; color: var(--accent-1); font-weight: 600;">Імпульс цифрових ідей · Алгоритмічний вернісаж</div>
+            </div>
+            <div style="font-size: 7.8pt; color: #4A5568;">Для презентацій, аркушів A4 і звітів.</div>
+          </div>
+
+          <div class="card" style="display: flex; flex-direction: column; justify-content: space-between;">
+            <span class="badge" style="background: #E2F1EE; color: var(--accent-1); align-self: flex-start;">Варіант 2 · Компактний</span>
+            <div style="padding: 4mm 0; margin-top: 3mm; display: flex; align-items: center; gap: 2.5mm;">
+              <span class="step-box" style="width: 22px; height: 22px; font-size: 8pt;">АП</span>
+              <div style="font-size: 8.5pt;"><strong>Алла Парфірян</strong> · Імпульс цифрових ідей</div>
+            </div>
+            <div style="font-size: 7.8pt; color: #4A5568;">Для нижніх колонтитулів, карток і QR-блоків.</div>
+          </div>
+
+          <div class="card" style="display: flex; flex-direction: column; justify-content: space-between;">
+            <span class="badge" style="background: #FBEAE4; color: var(--accent-2); align-self: flex-start;">Варіант 3 · Іронічний</span>
+            <div style="padding: 4mm 0; margin-top: 3mm;">
+              <div style="font-family: var(--font-heading); font-weight: 700; font-size: 9.5pt; color: var(--primary);">Алла Парфірян</div>
+              <div style="font-size: 8pt; color: #4A5568; font-style: italic;">«Перевірено на практиці й цікавості»</div>
+            </div>
+            <div style="font-size: 7.8pt; color: #4A5568;">Для дописів у соцмережах і блоків «Лайфхак».</div>
+          </div>
+        </div>
+
+        <div class="grid-2">
+          <div class="card-soft">
+            <h3 style="font-size: 10pt; margin-bottom: 2mm; color: var(--primary);">Охоронне поле (clear space)</h3>
+            <p style="margin: 0 0 2.5mm; font-size: 8.3pt;">
+              Навколо підпису автора має зберігатися вільна зона не менше висоти рядкового заголовка (<span class="mono-code">14px</span> на екрані / <span class="mono-code">9pt</span> у друці) або <span class="mono-code">1x</span> висоти квадратного бейджа. Не ставте впритул рамки, логотипи чи зайві стрілки.
+            </p>
+            <div style="border: 1px dashed var(--accent-1); padding: 3.5mm; border-radius: var(--radius-badge); background: #FFFFFF; text-align: center;">
+              <span style="font-size: 8.5pt; font-weight: 600; color: var(--primary);">Алла Парфірян · Імпульс цифрових ідей</span>
+            </div>
+          </div>
+
+          <div class="card-soft">
+            <h3 style="font-size: 10pt; margin-bottom: 2mm; color: var(--primary);">Мінімальний розмір</h3>
+            <ul class="compact">
+              <li><strong>Екран (слайди 16:9, дописи, веб):</strong> підпис не менше <span class="mono-code">14px</span> (<span class="mono-code">IBM Plex Sans</span>), щоб залишатися розбірливим на проекторі та смартфоні.</li>
+              <li><strong>Друк A4:</strong> підпис не менше <span class="mono-code">9pt</span> (вище за абсолютний мінімум макета <span class="mono-code">8.5pt</span>).</li>
+              <li><strong>У монохромному друці:</strong> використовуйте колір тексту <span class="mono-code">#18202C</span> або <span class="mono-code">#000000</span> без світло-сірих напівпрозорих шрифтів.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <footer class="page-footer">
+        <div class="footer-brand"><span class="footer-dot"></span> Алгоритмічний вернісаж</div>
+        <div>Алла Парфірян · Імпульс цифрових ідей</div>
+        <div class="page-num">04 / 12</div>
+      </footer>
+    </section>
+
+    <!-- PAGE 5: 06 ПАЛІТРА -->
+    <section class="page">
+      <header class="page-header">
+        <span class="sec-tag">06 · Кольорова палітра</span>
+        <span>Алла Парфірян · Алгоритмічний вернісаж</span>
+      </header>
+
+      <div class="content">
+        <div class="sec-head" style="margin-bottom: 2.5mm;">
+          <div class="sec-num">06</div>
+          <div class="sec-titles">
+            <div class="sec-kicker">Токени кольорів та WCAG AA</div>
+            <h2 class="sec-title">Палітра: основні, фонові, текстові та семантичні кольори</h2>
+          </div>
+        </div>
+
+        <div class="swatch-grid">
+          <div class="swatch">
+            <div class="swatch-chip" style="background: #1B3B6F; color: #FFFFFF;"><span>#1B3B6F</span><span>RGB 27, 59, 111</span></div>
+            <div class="swatch-body">
+              <div class="swatch-role">Основний · Інженерний синій</div>
+              <div>Контраст з #FFFFFF: ~11.4:1 (AA ✅)</div>
+              <div class="swatch-avoid">Не: суцільний фон під дрібний сірий текст</div>
+            </div>
+          </div>
+
+          <div class="swatch">
+            <div class="swatch-chip" style="background: #2A7B6F; color: #FFFFFF;"><span>#2A7B6F</span><span>RGB 42, 123, 111</span></div>
+            <div class="swatch-body">
+              <div class="swatch-role">Акцент 1 · Бірюзово-зелений</div>
+              <div>Контраст з #FFFFFF: ~5.1:1 (AA ✅)</div>
+              <div class="swatch-avoid">Не: суцільний фон для дрібного тексту</div>
+            </div>
+          </div>
+
+          <div class="swatch">
+            <div class="swatch-chip" style="background: #C95B38; color: #FFFFFF;"><span>#C95B38</span><span>RGB 201, 91, 56</span></div>
+            <div class="swatch-body">
+              <div class="swatch-role">Акцент 2 · Мідно-кораловий</div>
+              <div>Контраст з #FFFFFF: ~4.3:1 (великий текст/рамки)</div>
+              <div class="swatch-avoid">Не: дрібний текст (&lt;18pt) на білому тлі</div>
+            </div>
+          </div>
+
+          <div class="swatch">
+            <div class="swatch-chip" style="background: #FFFFFF; color: #18202C; border-bottom: 1px solid var(--border);"><span>#FFFFFF</span><span>RGB 255, 255, 255</span></div>
+            <div class="swatch-body">
+              <div class="swatch-role">Фон 1 · Чистий білий</div>
+              <div>Базове полотно для слайдів і карток</div>
+              <div class="swatch-avoid">Не: поруч із кислотними або світлими підписами</div>
+            </div>
+          </div>
+
+          <div class="swatch">
+            <div class="swatch-chip" style="background: #F4F7F9; color: #18202C; border-bottom: 1px solid var(--border);"><span>#F4F7F9</span><span>RGB 244, 247, 249</span></div>
+            <div class="swatch-body">
+              <div class="swatch-role">Фон 2 · Холодно-сланцевий</div>
+              <div>Модульні блоки, підказки, чергування рядків</div>
+              <div class="swatch-avoid">Не: суцільно на кожному слайді поспіль</div>
+            </div>
+          </div>
+
+          <div class="swatch">
+            <div class="swatch-chip" style="background: #18202C; color: #FFFFFF;"><span>#18202C</span><span>RGB 24, 32, 44</span></div>
+            <div class="swatch-body">
+              <div class="swatch-role">Текст · Темний сланець</div>
+              <div>Контраст з #FFFFFF: ~15.8:1 (AA ✅)</div>
+              <div class="swatch-avoid">Не: на темних синіх або зелених заливках</div>
+            </div>
+          </div>
+
+          <div class="swatch">
+            <div class="swatch-chip" style="background: #1E6F50; color: #FFFFFF;"><span>#1E6F50</span><span>RGB 30, 111, 80</span></div>
+            <div class="swatch-body">
+              <div class="swatch-role">Правильно · Смарагдово-хвойний</div>
+              <div>Контраст з #FFFFFF: ~6.0:1 (AA ✅)</div>
+              <div class="swatch-avoid">Не: без текстового маркера в таблицях</div>
+            </div>
+          </div>
+
+          <div class="swatch">
+            <div class="swatch-chip" style="background: #A62639; color: #FFFFFF;"><span>#A62639</span><span>RGB 166, 38, 57</span></div>
+            <div class="swatch-body">
+              <div class="swatch-role">Помилка · Цегляно-бордовий</div>
+              <div>Контраст з #FFFFFF: ~6.7:1 (AA ✅)</div>
+              <div class="swatch-avoid">Не: для жартівливих приміток про дрібниці</div>
+            </div>
+          </div>
+
+          <div class="swatch">
+            <div class="swatch-chip" style="background: #8A5A00; color: #FFFFFF;"><span>#8A5A00</span><span>RGB 138, 90, 0</span></div>
+            <div class="swatch-body">
+              <div class="swatch-role">Порада · Бурштиново-охристий</div>
+              <div>Контраст з #FFFFFF: ~5.5:1 (AA ✅)</div>
+              <div class="swatch-avoid">Не: як суцільний темний фон під чорний текст</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <footer class="page-footer">
+        <div class="footer-brand"><span class="footer-dot"></span> Алгоритмічний вернісаж</div>
+        <div>Алла Парфірян · Імпульс цифрових ідей</div>
+        <div class="page-num">05 / 12</div>
+      </footer>
+    </section>
+
+    <!-- PAGE 6: 07 ТИПОГРАФІКА -->
+    <section class="page">
+      <header class="page-header">
+        <span class="sec-tag">07 · Типографіка</span>
+        <span>Алла Парфірян · Алгоритмічний вернісаж</span>
+      </header>
+
+      <div class="content">
+        <div class="sec-head">
+          <div class="sec-num">07</div>
+          <div class="sec-titles">
+            <div class="sec-kicker">Google Fonts (кирилиця)</div>
+            <h2 class="sec-title">Специмен шрифтів та шкала розмірів для екрана і друку</h2>
+          </div>
+        </div>
+
+        <div class="grid-2">
+          <div class="card-soft">
+            <div style="font-size: 7.5pt; font-weight: 700; text-transform: uppercase; color: var(--primary);">Заголовки · Montserrat</div>
+            <div style="font-family: var(--font-heading); font-size: 20pt; font-weight: 800; line-height: 1.1; margin: 1.5mm 0;">АБВГҐДЕЄЖЗИІЇЙКЛМНОПРСТУФХЦЧШЩЬЮЯ</div>
+            <div style="font-family: var(--font-heading); font-size: 11pt; font-weight: 600; color: var(--accent-1);">0123456789 · Чіткий ритм для тем, кроків і карток</div>
+          </div>
+          <div class="card-soft">
+            <div style="font-size: 7.5pt; font-weight: 700; text-transform: uppercase; color: var(--accent-1);">Основний текст · IBM Plex Sans</div>
+            <div style="font-family: var(--font-body); font-size: 17pt; font-weight: 600; line-height: 1.2; margin: 1.5mm 0;">абвгґдеєжзиіїйклмнопрстуфхцчшщьюя</div>
+            <div style="font-family: var(--font-body); font-size: 10.5pt; color: var(--text);">0123456789 · Легко читати в умовах, таблицях і поясненнях</div>
+          </div>
+        </div>
+
+        <table class="ds-table">
+          <thead>
+            <tr>
+              <th>Рівень</th>
+              <th>Гарнітура й вага</th>
+              <th>Екран (16:9 / допис)</th>
+              <th>Інтерліньяж (екран)</th>
+              <th>Друк A4</th>
+              <th>Інтерліньяж (друк)</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>H1</strong></td>
+              <td>Montserrat · 700</td>
+              <td>48px (дописи: 48–60px)</td>
+              <td>1.15</td>
+              <td>23pt (22–24pt)</td>
+              <td>1.15</td>
+            </tr>
+            <tr>
+              <td><strong>H2</strong></td>
+              <td>Montserrat · 600</td>
+              <td>30px (28–34px)</td>
+              <td>1.20</td>
+              <td>16pt (15–17pt)</td>
+              <td>1.20</td>
+            </tr>
+            <tr>
+              <td><strong>H3</strong></td>
+              <td>IBM Plex Sans · 600</td>
+              <td>22px (20–24px)</td>
+              <td>1.25</td>
+              <td>12.5pt (12–13pt)</td>
+              <td>1.25</td>
+            </tr>
+            <tr>
+              <td><strong>Body</strong></td>
+              <td>IBM Plex Sans · 400</td>
+              <td>20px (дописи: 22–24px)</td>
+              <td>1.45</td>
+              <td>11pt (10.5–11.5pt)</td>
+              <td>1.40</td>
+            </tr>
+            <tr>
+              <td><strong>Caption / Min</strong></td>
+              <td>IBM Plex Sans · 400</td>
+              <td>14px (мін. 14px)</td>
+              <td>1.35</td>
+              <td>9pt (мін. 8.5pt)</td>
+              <td>1.30</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <footer class="page-footer">
+        <div class="footer-brand"><span class="footer-dot"></span> Алгоритмічний вернісаж</div>
+        <div>Алла Парфірян · Імпульс цифрових ідей</div>
+        <div class="page-num">06 / 12</div>
+      </footer>
+    </section>
+
+    <!-- PAGE 7: 08 СІТКА, ВІДСТУПИ, ЗАОКРУГЛЕННЯ + 09 ІКОНКИ, ІЛЮСТРАЦІЇ, ФОТО -->
+    <section class="page">
+      <header class="page-header">
+        <span class="sec-tag">08–09 · Сітка, геометрія та графіка</span>
+        <span>Алла Парфірян · Алгоритмічний вернісаж</span>
+      </header>
+
+      <div class="content">
+        <div class="grid-2" style="gap: 5mm;">
+          <div>
+            <div class="sec-head" style="margin-bottom: 2.5mm;">
+              <div class="sec-num" style="font-size: 20pt;">08</div>
+              <div class="sec-titles">
+                <div class="sec-kicker">Простір і форми</div>
+                <h2 class="sec-title" style="font-size: 13pt;">Сітка, відступи та заокруглення</h2>
+              </div>
+            </div>
+            <div class="card-soft" style="font-size: 8.2pt;">
+              <ul class="compact">
+                <li><strong>Базовий крок:</strong> <span class="mono-code">8px</span> на екрані / <span class="mono-code">4mm</span> у друці A4.</li>
+                <li><strong>Поля A4:</strong> <span class="mono-code">16mm</span> з усіх боків; міжколонник <span class="mono-code">8mm</span>; у картці <span class="mono-code">12mm</span>.</li>
+                <li><strong>Поля слайда 16:9:</strong> <span class="mono-code">80px</span> гор. / <span class="mono-code">64px</span> верт.; дописи: <span class="mono-code">72px</span>.</li>
+                <li><strong>Радіуси:</strong> картки <span class="mono-code">12px</span> (<span class="mono-code">3mm</span>), бейджі/кроки <span class="mono-code">8px</span> (<span class="mono-code">2mm</span>), таблиці/схеми <span class="mono-code">4px</span> (<span class="mono-code">0–1.5mm</span>).</li>
+              </ul>
+            </div>
+          </div>
+
+          <div>
+            <div class="sec-head" style="margin-bottom: 2.5mm;">
+              <div class="sec-num" style="font-size: 20pt;">09</div>
+              <div class="sec-titles">
+                <div class="sec-kicker">Візуальний словник</div>
+                <h2 class="sec-title" style="font-size: 13pt;">Іконки, ілюстрації та фото</h2>
+              </div>
+            </div>
+            <div class="card-soft" style="font-size: 8.2pt;">
+              <ul class="compact">
+                <li><strong>Іконки:</strong> лінійні (outline), штрих <span class="mono-code">1.75–2px</span>, заокруглені кінці, кольори <span class="mono-code">#1B3B6F</span> / <span class="mono-code">#2A7B6F</span>.</li>
+                <li><strong>Ілюстрації:</strong> чисті схеми, блок-схеми, діаграми та інженерно-природничі мотиви без неонового шуму.</li>
+                <li><strong>Фото:</strong> натуральне світло, чіткий фокус, живі досліди та рослини без важких фільтрів.</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+
+        <div class="card" style="padding: 3.5mm 4mm;">
+          <div style="font-family: var(--font-heading); font-weight: 700; font-size: 8.8pt; color: var(--primary); margin-bottom: 2.5mm;">
+            Приклад лінійних іконок (1.75px stroke) та векторних мотивів
+          </div>
+          <div style="display: flex; align-items: center; justify-content: space-around; gap: 4mm;">
+            <div style="text-align: center; font-size: 7.8pt;">
+              <svg width="36" height="36" viewBox="0 0 36 36" fill="none">
+                <rect x="5" y="7" width="26" height="22" rx="4" stroke="#1B3B6F" stroke-width="1.8"/>
+                <path d="M11 15H25M11 21H20" stroke="#2A7B6F" stroke-width="1.8" stroke-linecap="round"/>
+              </svg>
+              <div>Алгоритм</div>
+            </div>
+            <div style="text-align: center; font-size: 7.8pt;">
+              <svg width="36" height="36" viewBox="0 0 36 36" fill="none">
+                <path d="M13 7H23L27 25C27.5 27.5 25.6 29.5 23 29.5H13C10.4 29.5 8.5 27.5 9 25L13 7Z" stroke="#1B3B6F" stroke-width="1.8" stroke-linejoin="round"/>
+                <path d="M11 20H25" stroke="#2A7B6F" stroke-width="1.8" stroke-linecap="round"/>
+              </svg>
+              <div>Дослід</div>
+            </div>
+            <div style="text-align: center; font-size: 7.8pt;">
+              <svg width="36" height="36" viewBox="0 0 36 36" fill="none">
+                <path d="M8 26C8 15 17 8 28 8C28 19 21 28 10 28" stroke="#2A7B6F" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+                <path d="M10 28L22 16" stroke="#C95B38" stroke-width="1.8" stroke-linecap="round"/>
+              </svg>
+              <div>Природа</div>
+            </div>
+            <div style="text-align: center; font-size: 7.8pt;">
+              <svg width="36" height="36" viewBox="0 0 36 36" fill="none">
+                <circle cx="18" cy="18" r="7" stroke="#1B3B6F" stroke-width="1.8"/>
+                <path d="M18 6V10M18 26V30M6 18H10M26 18H30" stroke="#C95B38" stroke-width="1.8" stroke-linecap="round"/>
+              </svg>
+              <div>Ідея</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <footer class="page-footer">
+        <div class="footer-brand"><span class="footer-dot"></span> Алгоритмічний вернісаж</div>
+        <div>Алла Парфірян · Імпульс цифрових ідей</div>
+        <div class="page-num">07 / 12</div>
+      </footer>
+    </section>
+
+    <!-- PAGE 8: 10 НАВЧАЛЬНІ КОМПОНЕНТИ -->
+    <section class="page">
+      <header class="page-header">
+        <span class="sec-tag">10 · Навчальні компоненти</span>
+        <span>Алла Парфірян · Алгоритмічний вернісаж</span>
+      </header>
+
+      <div class="content">
+        <div class="sec-head" style="margin-bottom: 2.5mm;">
+          <div class="sec-num">10</div>
+          <div class="sec-titles">
+            <div class="sec-kicker">Готові модулі уроку</div>
+            <h2 class="sec-title">Візуальні приклади ключових навчальних компонентів</h2>
+          </div>
+        </div>
+
+        <div class="grid-3" style="gap: 3mm;">
+          <!-- slide-title -->
+          <div class="card" style="padding: 3mm;">
+            <div style="font-size: 7pt; font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em; color: var(--accent-1);">ІНФОРМАТИКА · 8 КЛАС</div>
+            <div style="font-family: var(--font-heading); font-weight: 700; font-size: 11.5pt; color: var(--text); margin: 1mm 0;">Цикли без головного болю</div>
+            <div style="width: 36px; height: 2px; background: var(--primary); margin-bottom: 1.5mm;"></div>
+            <div style="font-size: 7.5pt; color: #4A5568;">Компонент <span class="mono-code">slide-title</span></div>
+          </div>
+
+          <!-- task-card -->
+          <div class="card" style="padding: 3mm;">
+            <div style="display: flex; justify-content: space-between; font-size: 7.5pt; font-weight: 700; color: var(--primary); margin-bottom: 1mm;">
+              <span>ЗАВДАННЯ 01</span><span>5 хв · пара</span>
+            </div>
+            <div style="font-size: 8pt;">Порахуй, скільки разів виконається умова, перш ніж лічильник зупиниться.</div>
+            <div style="font-size: 7.2pt; color: #4A5568; margin-top: 1.5mm;"><span class="mono-code">task-card</span> · 1px #CFD8E3</div>
+          </div>
+
+          <!-- remember-box -->
+          <div style="background: var(--bg-secondary); border: 1.5px solid var(--primary); border-radius: var(--radius-card); padding: 3mm;">
+            <div style="font-family: var(--font-heading); font-weight: 700; font-size: 8pt; color: var(--primary); margin-bottom: 1mm;">ЗАПАМ'ЯТАЙ</div>
+            <div style="font-size: 8pt;">Умова зупинки циклу має колись стати хибною — інакше програма мріятиме вічно.</div>
+            <div style="font-size: 7.2pt; color: #4A5568; margin-top: 1.5mm;"><span class="mono-code">remember-box</span></div>
+          </div>
+
+          <!-- tip-box -->
+          <div class="card-accent-left" style="padding: 3mm;">
+            <div style="font-family: var(--font-heading); font-weight: 700; font-size: 8pt; color: var(--accent-1); margin-bottom: 1mm;">ЛАЙФХАК</div>
+            <div style="font-size: 8pt;">Намалюй змінну на чернетці й змінюй її вручну — магія одразу стане арифметикою.</div>
+            <div style="font-size: 7.2pt; color: #4A5568; margin-top: 1.5mm;"><span class="mono-code">tip-box</span> · ліва смуга 4px</div>
+          </div>
+
+          <!-- quiz-question -->
+          <div style="background: #FFFFFF; border: 1.5px solid var(--accent-1); border-radius: var(--radius-card); padding: 3mm;">
+            <div style="font-family: var(--font-heading); font-weight: 700; font-size: 8pt; color: var(--accent-1); margin-bottom: 1mm;">ПЕРЕВІР СЕБЕ</div>
+            <div style="font-size: 7.8pt; display: flex; flex-direction: column; gap: 1mm;">
+              <label style="display: flex; align-items: center; gap: 1.5mm;"><span style="width: 11px; height: 11px; border: 1.5px solid var(--accent-1); border-radius: 3px; display: inline-block;"></span> Перевірив початкове значення</label>
+              <label style="display: flex; align-items: center; gap: 1.5mm;"><span style="width: 11px; height: 11px; border: 1.5px solid var(--accent-1); border-radius: 3px; display: inline-block;"></span> Перевірив вихід із циклу</label>
+            </div>
+            <div style="font-size: 7.2pt; color: #4A5568; margin-top: 1.5mm;"><span class="mono-code">quiz-question</span></div>
+          </div>
+
+          <!-- states & difficulty -->
+          <div class="card" style="padding: 3mm; display: flex; flex-direction: column; gap: 1.5mm;">
+            <div style="background: #EBF6F1; border: 1px solid var(--semantic-success); color: var(--semantic-success); font-size: 7.5pt; font-weight: 700; padding: 1mm 2mm; border-radius: 6px;">✓ Правильно: крок виконано точно</div>
+            <div style="background: #FCECEF; border: 1px solid var(--semantic-error); color: var(--semantic-error); font-size: 7.5pt; font-weight: 700; padding: 1mm 2mm; border-radius: 6px;">✕ Помилка: пропущено умову</div>
+            <div style="font-size: 7.5pt; color: var(--primary); font-weight: 700;">Рівні: Базовий · Дослідник · Інженер</div>
+          </div>
+        </div>
+      </div>
+
+      <footer class="page-footer">
+        <div class="footer-brand"><span class="footer-dot"></span> Алгоритмічний вернісаж</div>
+        <div>Алла Парфірян · Імпульс цифрових ідей</div>
+        <div class="page-num">08 / 12</div>
+      </footer>
+    </section>
+
+    <!-- PAGE 9: 11–12 МАКЕТИ НОСІЇВ (СЛАЙД 16:9 + РОБОЧИЙ АРКУШ A4) -->
+    <section class="page">
+      <header class="page-header">
+        <span class="sec-tag">11–12 · Макети носіїв (Слайд 16:9 та Аркуш A4)</span>
+        <span>Алла Парфірян · Алгоритмічний вернісаж</span>
+      </header>
+
+      <div class="content">
+        <div class="sec-head" style="margin-bottom: 2.5mm;">
+          <div class="sec-num">11</div>
+          <div class="sec-titles">
+            <div class="sec-kicker">Презентація 16:9 та Робочий аркуш A4</div>
+            <h2 class="sec-title">Композиція екрана та друкованого аркуша</h2>
+          </div>
+        </div>
+
+        <div class="grid-2" style="gap: 5mm; align-items: start;">
+          <div>
+            <div style="font-family: var(--font-heading); font-weight: 700; font-size: 9pt; color: var(--primary); margin-bottom: 2mm;">11. Презентація 16:9 (1920×1080 px)</div>
+            <div class="mockup-16-9">
+              <div>
+                <div style="font-size: 6.8pt; font-weight: 700; color: var(--accent-1); text-transform: uppercase;">Природознавство · Дослід</div>
+                <div style="font-family: var(--font-heading); font-weight: 700; font-size: 10pt; margin: 0.8mm 0;">Чому вода підіймається капілярами?</div>
+                <div style="width: 28px; height: 2px; background: var(--primary);"></div>
+              </div>
+              <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 2.5mm;">
+                <div style="background: var(--bg-secondary); border-left: 3px solid var(--primary); padding: 2mm; border-radius: 6px;">
+                  <strong>01. Гіпотеза:</strong> серветка «п'є» воду швидше за ложку.
+                </div>
+                <div style="background: var(--bg-secondary); border-left: 3px solid var(--accent-1); padding: 2mm; border-radius: 6px;">
+                  <strong>02. Перевірка:</strong> спостерігаємо за 3 хв і фіксуємо.
+                </div>
+              </div>
+              <div style="display: flex; justify-content: space-between; font-size: 6.8pt; color: #4A5568;">
+                <span>Алла Парфірян · Імпульс цифрових ідей</span>
+                <span>Поля 80/64px · 35%+ повітря</span>
+              </div>
+            </div>
+          </div>
+
+          <div>
+            <div style="font-family: var(--font-heading); font-weight: 700; font-size: 9pt; color: var(--primary); margin-bottom: 2mm;">12. Робочий аркуш A4 (210×297 мм)</div>
+            <div class="mockup-a4">
+              <div>
+                <div style="display: flex; justify-content: space-between; align-items: baseline; border-bottom: 1px solid var(--border); padding-bottom: 1.5mm; margin-bottom: 2.5mm;">
+                  <span style="font-family: var(--font-heading); font-weight: 700; font-size: 9.5pt; color: var(--primary);">Робочий аркуш: Логіка та кроки</span>
+                  <span style="font-size: 7pt; color: #4A5568;">Поля 16 мм</span>
+                </div>
+                <div style="background: var(--bg-secondary); border: 1px solid var(--border); border-radius: 8px; padding: 2.5mm; margin-bottom: 2.5mm;">
+                  <div style="font-weight: 700; font-size: 7.8pt; color: var(--primary);">Завдання 1. Заповни пропуски в алгоритмі</div>
+                  <div style="border-bottom: 1px dashed #94A3B8; height: 6mm; margin-top: 1.5mm;"></div>
+                  <div style="border-bottom: 1px dashed #94A3B8; height: 6mm; margin-top: 1.5mm;"></div>
+                </div>
+                <div style="display: flex; justify-content: space-between; align-items: center; background: #FFFFFF; border: 1px solid var(--accent-1); border-radius: 8px; padding: 2mm;">
+                  <div style="font-size: 7.2pt;"><strong>QR-код:</strong> інтерактивна перевірка<br/><span style="color: #4A5568;">≥24×24 мм, поле ≥3 мм</span></div>
+                  <svg width="26" height="26" viewBox="0 0 26 26">
+                    <rect x="1" y="1" width="8" height="8" fill="#18202C"/>
+                    <rect x="17" y="1" width="8" height="8" fill="#18202C"/>
+                    <rect x="1" y="17" width="8" height="8" fill="#18202C"/>
+                    <rect x="12" y="12" width="4" height="4" fill="#18202C"/>
+                    <rect x="19" y="18" width="5" height="5" fill="#18202C"/>
+                  </svg>
+                </div>
+              </div>
+              <div style="font-size: 6.8pt; color: #4A5568; border-top: 1px solid var(--border); padding-top: 1.5mm;">
+                Алла Парфірян · Імпульс цифрових ідей
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <footer class="page-footer">
+        <div class="footer-brand"><span class="footer-dot"></span> Алгоритмічний вернісаж</div>
+        <div>Алла Парфірян · Імпульс цифрових ідей</div>
+        <div class="page-num">09 / 12</div>
+      </footer>
+    </section>
+
+    <!-- PAGE 10: 13 ДОПИС ДЛЯ СОЦМЕРЕЖ (1080×1350) + HTML-ІНФОГРАФІКА -->
+    <section class="page">
+      <header class="page-header">
+        <span class="sec-tag">13 · Допис для соцмереж та HTML-інфографіка</span>
+        <span>Алла Парфірян · Алгоритмічний вернісаж</span>
+      </header>
+
+      <div class="content">
+        <div class="sec-head" style="margin-bottom: 2.5mm;">
+          <div class="sec-num">13</div>
+          <div class="sec-titles">
+            <div class="sec-kicker">Соцмережі та інтерактив</div>
+            <h2 class="sec-title">Допис 1080×1350 та принципи HTML-інфографіки</h2>
+          </div>
+        </div>
+
+        <div class="grid-2" style="align-items: center; gap: 6mm;">
+          <div class="mockup-post">
+            <div>
+              <span class="badge" style="background: var(--primary); color: #FFFFFF; font-size: 6.5pt;">ІМПУЛЬС ЦИФРОВИХ ІДЕЙ</span>
+              <div style="font-family: var(--font-heading); font-weight: 800; font-size: 11.5pt; line-height: 1.15; color: var(--primary); margin-top: 2mm;">
+                Чому один рядок коду ламає все — і це нормально?
+              </div>
+            </div>
+
+            <div style="background: #FFFFFF; border-left: 3.5px solid var(--accent-2); padding: 2.5mm; border-radius: 6px; font-size: 7.5pt;">
+              <div><strong>01.</strong> Помилка — це підказка, а не вирок.</div>
+              <div style="margin-top: 1.2mm;"><strong>02.</strong> Читаємо рядок, де збій.</div>
+              <div style="margin-top: 1.2mm;"><strong>03.</strong> Виправляємо й усміхаємося.</div>
+            </div>
+
+            <div style="font-size: 7pt; color: #4A5568; border-top: 1px solid var(--border); padding-top: 1.5mm;">
+              Алла Парфірян · Поля 72px
+            </div>
+          </div>
+
+          <div class="card-soft" style="font-size: 8.3pt;">
+            <h3 style="font-size: 10pt; color: var(--primary); margin-bottom: 2mm;">Правила для соцмереж і HTML-інфографіки</h3>
+            <ul class="compact">
+              <li><strong>Формат допису:</strong> вертикальний блок з полями <span class="mono-code">72px</span>, заголовком <span class="mono-code">48–60px</span> у <span class="mono-code">Montserrat</span> та чітким фокусом.</li>
+              <li><strong>Ритм тексту:</strong> короткі речення, живий голос і доречний гумор без «гірлянди» емодзі.</li>
+              <li><strong>HTML-інфографіка:</strong> токени кольорів і радіусів у CSS-змінних, крок <span class="mono-code">8px</span>, шрифти <span class="mono-code">Montserrat</span> + <span class="mono-code">IBM Plex Sans</span> (мін. <span class="mono-code">14px</span>).</li>
+              <li><strong>Послідовність:</strong> подавайте інформацію як маршрут кроків або інтерактивну послідовність без перевантаження.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <footer class="page-footer">
+        <div class="footer-brand"><span class="footer-dot"></span> Алгоритмічний вернісаж</div>
+        <div>Алла Парфірян · Імпульс цифрових ідей</div>
+        <div class="page-num">10 / 12</div>
+      </footer>
+    </section>
+
+    <!-- PAGE 11: 14 «ТАК / НІ» З ВІЗУАЛЬНИМИ ПРИКЛАДАМИ -->
+    <section class="page">
+      <header class="page-header">
+        <span class="sec-tag">14 · Правила «Так / Ні»</span>
+        <span>Алла Парфірян · Алгоритмічний вернісаж</span>
+      </header>
+
+      <div class="content">
+        <div class="sec-head" style="margin-bottom: 2.5mm;">
+          <div class="sec-num">14</div>
+          <div class="sec-titles">
+            <div class="sec-kicker">Візуальний контроль якості</div>
+            <h2 class="sec-title">«Так / Ні» з наочними прикладами</h2>
+          </div>
+        </div>
+
+        <div class="grid-2" style="gap: 4.5mm;">
+          <div class="do-box">
+            <div style="font-family: var(--font-heading); font-weight: 700; font-size: 9pt; color: var(--semantic-success); margin-bottom: 2mm;">
+              ТАК — ПОВІТРЯ, СТРУКТУРА І КОНТРАСТ
+            </div>
+            <div style="background: #FFFFFF; border: 1px solid #B7E4D0; border-radius: 8px; padding: 3mm; margin-bottom: 2.5mm; font-size: 8pt;">
+              <div style="font-weight: 700; color: var(--primary); margin-bottom: 1mm;">Крок 01. Обери одиницю вимірювання</div>
+              <div style="color: #334155;">30–40% вільного простору, крок 8px, читабельний шрифт 14px+.</div>
+            </div>
+            <ul class="compact">
+              <li>30–40% вільного простору та крок <span class="mono-code">8px</span> / <span class="mono-code">4mm</span>.</li>
+              <li>Кроки <span class="mono-code">01 → 02 → 03</span> із прикладами й іронією.</li>
+              <li>Пара <span class="mono-code">Montserrat</span> + <span class="mono-code">IBM Plex Sans</span> і контраст WCAG AA.</li>
+            </ul>
+          </div>
+
+          <div class="dont-box">
+            <div style="font-family: var(--font-heading); font-weight: 700; font-size: 9pt; color: var(--semantic-error); margin-bottom: 2mm;">
+              НІ — ШУМ, ТІСНОТА І КИСЛОТНІСТЬ
+            </div>
+            <div style="background: #FF00AA; color: #FFFF00; border-radius: 6px; padding: 2.5mm; margin-bottom: 2.5mm; font-size: 7.5pt; font-weight: 700;">
+              УВАГА!! ТЕКСТ СУЦІЛЬНИМ МАСИВОМ БЕЗ ВІДСТУПІВ І З КИСЛОТНИМИ КОЛЬОРАМИ ВАЖКО ЧИТАТИ Й ДРУКУВАТИ!!
+            </div>
+            <ul class="compact">
+              <li>Жодних кислотних, неонових чи надто яскравих кольорів.</li>
+              <li>Жодних «стін тексту» та кеглів &lt;14px (екран) / &lt;8.5pt (друк).</li>
+              <li>Жодних шрифтів без кирилиці та зайвих декоративних стрілок.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <footer class="page-footer">
+        <div class="footer-brand"><span class="footer-dot"></span> Алгоритмічний вернісаж</div>
+        <div>Алла Парфірян · Імпульс цифрових ідей</div>
+        <div class="page-num">11 / 12</div>
+      </footer>
+    </section>
+
+    <!-- PAGE 12: 15 Ч/Б ВЕРСІЯ І ДОСТУПНІСТЬ + 16 КОНТАКТИ І ДАТА ВЕРСІЇ -->
+    <section class="page">
+      <header class="page-header">
+        <span class="sec-tag">15–16 · Ч/Б, доступність та контакти</span>
+        <span>Алла Парфірян · Алгоритмічний вернісаж</span>
+      </header>
+
+      <div class="content">
+        <div class="sec-head" style="margin-bottom: 2mm;">
+          <div class="sec-num">15</div>
+          <div class="sec-titles">
+            <div class="sec-kicker">Інклюзивність і друк</div>
+            <h2 class="sec-title">Ч/б версія та правила доступності</h2>
+          </div>
+        </div>
+
+        <div class="grid-2" style="gap: 4mm;">
+          <div class="card-soft" style="font-size: 8.1pt;">
+            <ul class="compact">
+              <li><strong>Мінімальний кегль:</strong> не менше <span class="mono-code">14px</span> на екрані та <span class="mono-code">8.5pt</span> у друці.</li>
+              <li><strong>Контраст:</strong> не менше <span class="mono-code">4.5:1</span> за WCAG AA для звичайного тексту; <span class="mono-code">#C95B38</span> — для великих акцентів і рамок.</li>
+              <li><strong>Зміст не лише кольором:</strong> завжди додавайте текстові мітки (<span class="mono-code">[ПРАВИЛЬНО]</span>, <span class="mono-code">[ПОМИЛКА]</span>, <span class="mono-code">[ПОРАДА]</span>, рівень складності) та іконки.</li>
+              <li><strong>Ч/б друк:</strong> опора на контраст тексту, лінії й відступи; світлі фони замість суцільних темних заливок; QR-код з полем <span class="mono-code">≥3mm</span>.</li>
+            </ul>
+          </div>
+
+          <div class="card bw-box" style="padding: 3mm;">
+            <div style="font-family: var(--font-heading); font-weight: 700; font-size: 8.2pt; margin-bottom: 1.5mm;">
+              Приклад ч/б адаптації (grayscale)
+            </div>
+            <div style="background: #F4F7F9; border-left: 4px solid #1B3B6F; padding: 2mm; border-radius: 6px; margin-bottom: 1.5mm; font-size: 7.5pt;">
+              <strong>[ПОРАДА]</strong> Ліва смуга + текстова мітка зберігають сенс навіть без кольору.
+            </div>
+            <div style="background: #EBF6F1; border: 1px solid #1E6F50; padding: 1.8mm; border-radius: 6px; font-size: 7.5pt; font-weight: 700;">
+              ✓ [ПРАВИЛЬНО] Контраст тексту й чистота макета.
+            </div>
+          </div>
+        </div>
+
+        <div class="sec-head" style="margin-top: 2mm; margin-bottom: 2mm;">
+          <div class="sec-num" style="font-size: 20pt;">16</div>
+          <div class="sec-titles">
+            <div class="sec-kicker">Авторство та реліз</div>
+            <h2 class="sec-title" style="font-size: 13pt;">Контакти і дата версії</h2>
+          </div>
+        </div>
+
+        <div class="card-primary-left" style="display: flex; justify-content: space-between; align-items: center; font-size: 8.5pt;">
+          <div>
+            <div><strong>Авторка:</strong> Алла Парфірян</div>
+            <div><strong>Канал:</strong> Telegram-канал «Імпульс цифрових ідей»</div>
+            <div><strong>Напрями:</strong> інформатика, технології, математика, мистецтво, біологія, природознавство</div>
+          </div>
+          <div style="text-align: right;">
+            <span class="badge" style="background: var(--primary); color: #FFFFFF; margin-bottom: 1.5mm;">Версія: alpha</span>
+            <div><strong>Дата:</strong> грудень 2026</div>
+            <div><strong>Формат:</strong> A4 горизонтально</div>
+          </div>
+        </div>
+      </div>
+
+      <footer class="page-footer">
+        <div class="footer-brand"><span class="footer-dot"></span> Алгоритмічний вернісаж</div>
+        <div>Алла Парфірян · Імпульс цифрових ідей</div>
+        <div class="page-num">12 / 12</div>
+      </footer>
+    </section>
+
+  </div>
+</body>
+</html>
